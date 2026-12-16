@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Render package prices directly from PACKAGES.price; no seasonal arithmetic or alternate price display, so standard pricing has one source of truth.

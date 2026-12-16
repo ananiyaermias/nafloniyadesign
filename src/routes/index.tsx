@@ -22,7 +22,6 @@ import {
   Maximize,
   Minimize2,
   Check,
-  Flame,
   Crown,
   Star,
   Heart,
@@ -50,6 +49,16 @@ import flyerRealestateImg from "@/assets/nafloniya-realestate-flyer-qr.jpg";
 import flyerBurgerPdf from "@/assets/burger-flyer.pdf";
 import flyerRealestatePdf from "@/assets/real-estate-flyer.pdf";
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Nafloniya | Website Design and Promotion" },
+      { name: "description", content: "Explore Nafloniya’s website design, branding, cinematic promotion, and four creative studio packages." },
+      { property: "og:title", content: "Nafloniya | Website Design and Promotion" },
+      { property: "og:description", content: "Website design, branding, and cinematic promotion. Discover the right Nafloniya package for your business." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
@@ -667,76 +676,11 @@ function ProductShowcase() {
   );
 }
 
-function halfPrice(p: string) {
-  return (parseInt(p.replace(/,/g, ""), 10) / 2).toLocaleString("en-US");
-}
-
-function MeskelOfferBanner() {
-  return (
-    <div className="reveal relative mt-14 overflow-hidden rounded-3xl border border-[color:var(--gold)]/45 bg-gradient-to-b from-[#170d02] via-black to-[#0a0703] px-6 py-12 text-center shadow-[0_30px_120px_-30px_rgba(212,175,55,0.55)] md:px-14">
-      {/* Demera bonfire glow rising from the base */}
-      <span className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[46rem] max-w-[130%] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.4),rgba(212,175,55,0.08)_45%,transparent_72%)] blur-2xl animate-glow-pulse" />
-      <span className="pointer-events-none absolute -top-24 right-[-6rem] h-56 w-56 rounded-full bg-[color:var(--gold)]/10 blur-3xl" />
-      <span className="pointer-events-none absolute -top-16 left-[-5rem] h-48 w-48 rounded-full bg-[color:var(--gold)]/8 blur-3xl" />
-
-      {/* Embers drifting up like the Demera bonfire */}
-      {Array.from({ length: 16 }).map((_, i) => (
-        <span
-          key={i}
-          className="ember"
-          style={{
-            left: `${4 + ((i * 61) % 92)}%`,
-            bottom: `${8 + (i % 4) * 6}%`,
-            animationDelay: `${(i % 8) * 0.9}s`,
-            animationDuration: `${5 + (i % 5)}s`,
-          }}
-        />
-      ))}
-
-      <div className="relative">
-        <span className="eyebrow inline-flex items-center gap-2">
-          <Flame className="h-3.5 w-3.5" strokeWidth={1.5} />
-          መስቀል በዓል · Meskel Festival Celebration
-        </span>
-
-        <div className="mt-6 flex flex-col items-center gap-8 md:flex-row md:items-center md:justify-center md:gap-12">
-          <div className="relative shrink-0">
-            <span className="gold-shimmer font-serif text-[5.5rem] leading-none md:text-[8rem]">50%</span>
-            <span className="absolute -right-6 top-1 rotate-6 rounded-full border border-[color:var(--gold)] bg-black/80 px-3 py-1 text-[0.55rem] uppercase tracking-[0.35em] text-[color:var(--gold)] md:-right-12">
-              Off
-            </span>
-          </div>
-          <div className="max-w-md text-center md:text-left">
-            <h3 className="font-serif text-3xl leading-tight text-ivory md:text-4xl">
-              Every Stage, Half Price.
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-ivory/70">
-              In honor of the Meskel celebration, the golden season of new
-              beginnings, all four Nafloniya packages, from{" "}
-              <span className="text-ivory">Basic</span> to{" "}
-              <span className="text-[color:var(--gold)]">Premium</span>, are
-              half price for a limited time.
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[0.6rem] uppercase tracking-[0.4em] text-[color:var(--gold)]/85">
-          <span>Limited Meskel season offer</span>
-          <span className="hidden h-1 w-1 rounded-full bg-[color:var(--gold)] md:block" />
-          <span>50% deposit to begin · 50% on delivery</span>
-        </div>
-
-        <div className="mx-auto mt-10 h-px w-36 bg-gradient-to-r from-transparent via-[color:var(--gold)] to-transparent" />
-      </div>
-    </div>
-  );
-}
-
 function PackagesSection({ onChoose }: { onChoose: (name: string) => void }) {
   return (
     <section id="packages" className="mx-auto max-w-7xl px-6 md:px-10">
       <div className="reveal mx-auto max-w-2xl text-center">
-        <Eyebrow>Exclusive Service Offer</Eyebrow>
+        <Eyebrow>Our Service Packages</Eyebrow>
         <h2 className="mt-6 font-serif text-4xl leading-tight text-ivory md:text-5xl">
           Climb Your Stage.
         </h2>
@@ -749,11 +693,9 @@ function PackagesSection({ onChoose }: { onChoose: (name: string) => void }) {
           our full cinematic, full-stack, full-brand experience.
         </p>
         <p className="mt-4 text-[0.65rem] uppercase tracking-[0.45em] text-[color:var(--gold)]/80">
-          Meskel season only · 50% deposit to begin · 50% on delivery
+          50% deposit to begin · 50% on delivery
         </p>
       </div>
-
-      <MeskelOfferBanner />
 
       {/* Ascending progression rail */}
       <div className="reveal mt-16 grid items-end gap-6 md:grid-cols-2 xl:grid-cols-4">
@@ -856,19 +798,13 @@ function PackagesSection({ onChoose }: { onChoose: (name: string) => void }) {
               </p>
 
               <div className="relative mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-2">
-                <span className="font-serif text-lg text-ivory/40 line-through decoration-[color:var(--gold)]/70">
-                  {p.price}
-                </span>
                 <span
                   className={`font-serif ${isPeak ? "text-5xl" : "text-4xl"} text-[color:var(--gold)]`}
                 >
-                  {halfPrice(p.price)}
+                  {p.price}
                 </span>
                 <span className="text-xs uppercase tracking-[0.32em] text-ivory/60">
                   {p.currency}
-                </span>
-                <span className="rounded-full bg-[color:var(--gold)] px-2.5 py-1 text-[0.55rem] font-semibold uppercase tracking-[0.25em] text-black shadow-[0_6px_18px_-4px_rgba(212,175,55,0.9)]">
-                  −50%
                 </span>
               </div>
               <p className="relative mt-1 text-[0.65rem] uppercase tracking-[0.35em] text-ivory/50">
@@ -1529,48 +1465,7 @@ function Index() {
             </a>
           </div>
 
-          {/* Meskel 50% off — a clean, high-impact statement linking to packages */}
-          <a
-            href="#packages"
-            className="meskel-hero-offer animate-rise group relative mt-14 w-full max-w-3xl overflow-hidden border-y border-[color:var(--gold)]/55 px-4 py-8 transition-colors duration-500 hover:border-[color:var(--gold)] sm:mt-16 sm:px-10 sm:py-10"
-            style={{ animationDelay: "0.75s" }}
-          >
-            <span className="pointer-events-none gold-glow animate-glow-pulse absolute -inset-x-24 top-1/2 h-72 -translate-y-1/2 opacity-90" />
-            <span className="pointer-events-none absolute inset-2 border border-[color:var(--gold)]/20 transition-colors duration-500 group-hover:border-[color:var(--gold)]/50" />
-            <span className="pointer-events-none absolute left-0 top-0 h-px w-16 bg-[color:var(--gold)] sm:w-32" />
-            <span className="pointer-events-none absolute right-0 top-0 h-px w-16 bg-[color:var(--gold)] sm:w-32" />
-            <span className="pointer-events-none absolute bottom-0 left-0 h-px w-16 bg-[color:var(--gold)] sm:w-32" />
-            <span className="pointer-events-none absolute bottom-0 right-0 h-px w-16 bg-[color:var(--gold)] sm:w-32" />
 
-            <span className="relative flex w-full flex-col items-center gap-4">
-              <span className="text-center text-[0.55rem] font-medium uppercase tracking-[0.38em] text-[color:var(--gold)] md:text-[0.68rem] md:tracking-[0.55em]">
-                መስቀል በዓል · Meskel Festival Offer
-              </span>
-
-              <span className="relative flex w-full items-center justify-center gap-3 sm:gap-7">
-                <span className="h-px min-w-5 flex-1 bg-gradient-to-r from-transparent to-[color:var(--gold)]/75" />
-                <span className="relative flex items-center gap-3 sm:gap-5">
-                  <span className="discount-figure gold-shimmer text-[4.8rem] font-light leading-[0.78] sm:text-[6.5rem] md:text-[9.5rem]">
-                    50%
-                  </span>
-                  <span className="flex flex-col items-start border-l border-[color:var(--gold)]/45 pl-3 sm:pl-5">
-                    <span className="font-serif text-[2.5rem] leading-none text-[color:var(--gold)] sm:text-[4rem] md:text-[5.6rem]">OFF</span>
-                    <span className="mt-2 text-[0.5rem] font-semibold uppercase tracking-[0.38em] text-ivory/75 sm:text-[0.62rem]">Meskel special</span>
-                  </span>
-                </span>
-                <span className="h-px min-w-5 flex-1 bg-gradient-to-l from-transparent to-[color:var(--gold)]/75" />
-              </span>
-
-              <span className="font-serif text-lg uppercase tracking-[0.32em] text-ivory md:text-2xl md:tracking-[0.45em]">
-                Every Package
-              </span>
-
-              <span className="mt-1 inline-flex items-center gap-3 text-[0.6rem] font-medium uppercase tracking-[0.36em] text-[color:var(--gold)] transition-colors duration-500 group-hover:text-ivory md:text-[0.7rem]">
-                Claim the Festival Offer
-                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-2" />
-              </span>
-            </span>
-          </a>
         </div>
 
       </section>
