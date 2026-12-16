@@ -36,7 +36,7 @@ Place two compact price cards inside the Social Media Management panel:
 | Golden Social Media Offer | **50,000 ETB / month** | Mobile phone | **25 videos + 15 photos** |
 | Premium Social Media Offer | **70,000 ETB / month** | Professional camera | **12 videos + 10 photos** |
 
-Include the prices, phone/camera distinction and monthly video/photo quantities from the attached proposal. Make the quantities prominent beneath each price so visitors can compare the two offers easily. Confirm whether the user wants the photos labelled as separate photo posts before finalizing that wording; do not infer a total posting commitment. Do not copy the proposal’s named manager, email address, phone number, QR code or external link. Add a small **VAT not included** note beneath the two prices because the attached proposal applies it to both.
+Include the prices, phone/camera distinction and monthly video/photo quantities from the attached proposal. Make the quantities prominent beneath each price so visitors can compare the two offers easily. Keep the word **photos**, as confirmed by the user; do not label them as posts or promise a total post count. Do not copy the proposal’s named manager, email address, phone number, QR code or external link. Add a small **VAT not included** note beneath the two prices because the attached proposal applies it to both.
 
 Clearly label these as monthly social-media offers so visitors do not confuse them with the one-time website packages.
 
@@ -62,7 +62,7 @@ Also update the field’s example text so visitors can see that social media man
 ## Verification
 
 - Check the What We Do panel at desktop and mobile sizes, including both prices and all three content-production options.
-- Confirm the phone offer shows 25 videos and 15 photos monthly, and the camera offer shows 12 videos and 10 photos monthly, using the user’s confirmed wording for photo posts.
+- Confirm the phone offer shows 25 videos and 15 photos monthly, and the camera offer shows 12 videos and 10 photos monthly. Both must use “photos,” not “posts.”
 - Confirm Golden shows 4 promotional videos and Premium shows 6.
 - Click both social-offer buttons and verify the correct contact-form prefill and scrolling.
 - Confirm Basic 40,000 ETB, Classic 75,000 ETB, Golden 100,000 ETB and Premium 150,000 ETB remain unchanged.
