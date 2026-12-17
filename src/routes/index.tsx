@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import emailjs from "@emailjs/browser";
+import { SOCIAL_OFFERS, socialOfferInquiry } from "@/lib/social-offers";
 import {
   Menu,
   X,
@@ -29,6 +30,8 @@ import {
   Download,
   ZoomIn,
   ZoomOut,
+  Smartphone,
+  Camera,
 } from "lucide-react";
 import monogram from "@/assets/nafloniya-logo.png";
 import ananiya from "@/assets/ananiya-portrait.jpg";
@@ -52,9 +55,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Nafloniya | Website Design and Promotion" },
-      { name: "description", content: "Explore Nafloniya’s website design, branding, cinematic promotion, and four creative studio packages." },
+      { name: "description", content: "Explore Nafloniya’s website design, branding, cinematic promotion, and monthly social media management offers." },
       { property: "og:title", content: "Nafloniya | Website Design and Promotion" },
-      { property: "og:description", content: "Website design, branding, and cinematic promotion. Discover the right Nafloniya package for your business." },
+      { property: "og:description", content: "Website design, branding, cinematic promotion, and social media management. Discover the right Nafloniya offer for your business." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -84,7 +87,7 @@ const SERVICES = [
   {
     icon: Rocket,
     title: "Content & Motion",
-    desc: "Cinematic 3D promotional reels — the same films you see running in our Burger, Furniture, Hotel and Real Estate showcases: fully modeled, lit and animated in 3D, cut for TikTok and Instagram to pull viewers straight from the feed into the brand.",
+    desc: "Promotional videos filmed with a mobile phone or professional camera, based on your preference, plus cinematic 3D video generation. Choose the approach that fits your brand, from filmed content to the 3D reels in our showcases.",
   },
 ];
 
@@ -206,7 +209,7 @@ type Pkg = {
       "Custom Admin Dashboard for inquiries or bookings",
       "100 professional print-ready business cards",
       "2 branded digital flyers (Telegram & LinkedIn)",
-      "2 promotional videos with 3D cinematic motion",
+      "4 promotional videos with 3D cinematic motion",
       "1 week of guided mentoring",
       "First-Year Premium Domain Registration",
       "1 year of managed hosting",
@@ -230,7 +233,7 @@ type Pkg = {
       "Elite Interactive Web Experience (3D & animations)",
       "High-performance full-stack + e-commerce or booking engine",
       "4 branded digital flyers (Telegram & LinkedIn)",
-      "4 promotional videos with 3D cinematic motion",
+      "6 promotional videos with 3D cinematic motion",
       "200 professional print-ready business cards",
       "2 weeks of guided mentoring",
       "First-Year Premium Domain Registration",
@@ -1225,10 +1228,10 @@ function Index() {
     window.setTimeout(() => setToast(null), 600);
   };
 
-  const preselectPlan = (name: string) => {
+  const preselectInquiry = (inquiry: string) => {
     const el = document.querySelector<HTMLInputElement>('input[name="goal"]');
     if (el) {
-      el.value = `Use the ${name} plan`;
+      el.value = inquiry;
       el.dispatchEvent(new Event("input", { bubbles: true }));
     }
     document
@@ -1236,6 +1239,8 @@ function Index() {
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
     window.setTimeout(() => el?.focus({ preventScroll: true }), 700);
   };
+
+  const preselectPlan = (name: string) => preselectInquiry(`Use the ${name} plan`);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -1510,6 +1515,46 @@ function Index() {
             );
           })}
         </div>
+        <div className="reveal relative mt-8 overflow-hidden border border-gold/30 bg-card p-6 sm:p-10 lg:p-12">
+          <div className="pointer-events-none absolute -left-28 -top-28 h-80 w-80 rounded-full bg-gold/10 blur-3xl" />
+          <div className="relative grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12">
+            <div className="min-w-0">
+              <Eyebrow>Monthly Social Media Offers</Eyebrow>
+              <h3 className="mt-5 font-serif text-4xl leading-tight text-ivory sm:text-5xl">Social Media<br /><span className="text-gold">Management</span></h3>
+              <p className="mt-6 max-w-md text-sm leading-relaxed text-ivory/70">We manage your social media platforms and create content for your brand. Choose mobile phone or professional camera filming based on your preference, with cinematic 3D video generation also available.</p>
+              <div className="mt-8 flex flex-wrap gap-3 text-xs text-gold-light">
+                <span className="inline-flex items-center gap-2 border border-gold/20 px-3 py-2"><Smartphone className="h-4 w-4" />Phone</span>
+                <span className="inline-flex items-center gap-2 border border-gold/20 px-3 py-2"><Camera className="h-4 w-4" />Camera</span>
+                <span className="inline-flex items-center gap-2 border border-gold/20 px-3 py-2"><Sparkles className="h-4 w-4" />3D generation</span>
+              </div>
+              <p className="mt-6 text-xs leading-relaxed text-ivory/50">Monthly social-media services, separate from our one-time website packages. Tell us if you prefer 3D content so we can discuss your project.</p>
+            </div>
+            <div className="min-w-0">
+              <div className="grid gap-4 sm:grid-cols-2">
+                {SOCIAL_OFFERS.map((offer, index) => {
+                  const CaptureIcon = index === 0 ? Smartphone : Camera;
+                  return (
+                    <article key={offer.name} aria-label={offer.name} className="group flex min-w-0 flex-col border border-gold/25 bg-background/70 p-6 transition-colors duration-300 hover:border-gold/70 focus-within:border-gold/70">
+                      <CaptureIcon className="h-7 w-7 text-gold" strokeWidth={1} />
+                      <h4 className="mt-5 font-serif text-2xl text-ivory">{offer.name}</h4>
+                      <p className="mt-3 text-xs tracking-wider text-gold-light">{offer.capture}</p>
+                      <p className="mt-7 font-sans text-3xl font-medium tracking-tight text-gold">{offer.price}</p>
+                      <p className="mt-1 text-xs text-ivory/60">ETB / month</p>
+                      <div className="my-6 border-y border-gold/20 py-5">
+                        <p className="text-lg text-ivory"><span className="font-medium text-gold">{offer.videos}</span> videos <span className="text-ivory/40">+</span> <span className="font-medium text-gold">{offer.photos}</span> photos</p>
+                        <p className="mt-2 text-xs text-ivory/50">Every month</p>
+                      </div>
+                      <button type="button" onClick={() => preselectInquiry(socialOfferInquiry(offer))} className="mt-auto inline-flex items-center justify-between gap-2 border border-gold/40 px-4 py-3 text-xs text-gold transition-colors hover:bg-gold hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold" aria-label={`Choose ${offer.name}`}>
+                        Choose {index === 0 ? "Golden" : "Premium"}<ArrowUpRight className="h-4 w-4 shrink-0" />
+                      </button>
+                    </article>
+                  );
+                })}
+              </div>
+              <p className="mt-4 text-center text-xs text-ivory/50">VAT not included in either monthly offer.</p>
+            </div>
+          </div>
+        </div>
       </section>
 
       <Divider />
@@ -1677,7 +1722,7 @@ function Index() {
                 <FormField
                   label="What do you want from Nafloniya?"
                   name="goal"
-                  placeholder="Website · Brand · Promo Reel · Business Card"
+                  placeholder="Website · Social Media Management · Promo Reel · Business Card"
                 />
               </div>
               <FormField
