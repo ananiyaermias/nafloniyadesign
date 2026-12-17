@@ -329,6 +329,11 @@
   animation: shimmerSweep 6s linear infinite;
 }
 
+.social-offer-card {
+  background-image: radial-gradient(ellipse at top, color-mix(in oklab, var(--gold) 12%, transparent), transparent 65%);
+  box-shadow: 0 0 32px -16px color-mix(in oklab, var(--gold) 40%, transparent);
+}
+
 /* Cursor spotlight that trails the pointer (desktop only) */
 .cursor-spot {
   position: fixed;

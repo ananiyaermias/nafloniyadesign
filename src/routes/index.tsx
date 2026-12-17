@@ -213,8 +213,6 @@ type Pkg = {
       "1 week of guided mentoring",
       "First-Year Premium Domain Registration",
       "1 year of managed hosting",
-      "5 rounds of revisions",
-      "30 days of post-launch technical support",
     ],
     footnote: "Everything you need to launch with confidence.",
   },
@@ -238,8 +236,6 @@ type Pkg = {
       "2 weeks of guided mentoring",
       "First-Year Premium Domain Registration",
       "1 year of managed hosting",
-      "Unlimited revisions during the build phase",
-      "60 days of priority post-launch support",
     ],
     footnote: "Full-spectrum digital presence from day one.",
   },
@@ -854,9 +850,11 @@ function PackagesSection({ onChoose }: { onChoose: (name: string) => void }) {
         })}
       </div>
 
-      <p className="reveal mx-auto mt-12 max-w-xl text-center text-[0.7rem] uppercase tracking-[0.4em] text-[color:var(--gold)]/70">
-        ↑ Every tier stacks on the one before it — Premium is everything Nafloniya can build for you.
-      </p>
+      <div className="reveal relative mx-auto mt-12 max-w-3xl border-y border-gold/30 px-5 py-9 text-center">
+        <p className="eyebrow">Go beyond a website</p>
+        <p className="mt-4 font-serif text-3xl leading-tight text-ivory sm:text-4xl">Choose <span className="gold-shimmer font-semibold">Premium.</span> Give your brand the complete experience.</p>
+        <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-ivory/80">An interactive website with online shopping or bookings, 6 cinematic promotional videos, 4 branded flyers and 200 business cards. One package to bring your brand to life.</p>
+      </div>
     </section>
   );
 }
@@ -1534,10 +1532,13 @@ function Index() {
                 {SOCIAL_OFFERS.map((offer, index) => {
                   const CaptureIcon = index === 0 ? Smartphone : Camera;
                   return (
-                    <article key={offer.name} aria-label={offer.name} className="group flex min-w-0 flex-col border border-gold/25 bg-background/70 p-6 transition-colors duration-300 hover:border-gold/70 focus-within:border-gold/70">
-                      <CaptureIcon className="h-7 w-7 text-gold" strokeWidth={1} />
-                      <h4 className="mt-5 font-serif text-2xl text-ivory">{offer.name}</h4>
-                      <p className="mt-3 text-xs tracking-wider text-gold-light">{offer.capture}</p>
+                    <article key={offer.name} aria-label={offer.name} className="social-offer-card group flex min-w-0 flex-col border border-gold/40 bg-background/70 p-6 transition-colors duration-300 hover:border-gold focus-within:border-gold">
+                      <div className="flex h-16 w-16 items-center justify-center rounded-full border border-gold/40 bg-gold/10 text-gold-light">
+                        <CaptureIcon className="h-9 w-9" strokeWidth={1.5} />
+                      </div>
+                      <p className="mt-5 text-xs font-medium uppercase tracking-[0.18em] text-ivory/70">Filmed with</p>
+                      <p className="mt-2 text-2xl font-semibold leading-tight text-gold-light">{offer.capture}</p>
+                      <h4 className="gold-shimmer mt-6 font-serif text-3xl font-semibold leading-tight">{offer.name}</h4>
                       <p className="mt-7 font-sans text-3xl font-medium tracking-tight text-gold">{offer.price}</p>
                       <p className="mt-1 text-xs text-ivory/60">ETB / month</p>
                       <div className="my-6 border-y border-gold/20 py-5">
