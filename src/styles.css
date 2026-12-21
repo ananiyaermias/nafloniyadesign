@@ -334,6 +334,18 @@
   box-shadow: 0 0 32px -16px color-mix(in oklab, var(--gold) 40%, transparent);
 }
 
+.social-offer-select {
+  background: linear-gradient(115deg, var(--gold-light), var(--gold) 55%, var(--accent));
+  box-shadow: 0 8px 28px -10px color-mix(in oklab, var(--gold) 65%, transparent), inset 0 1px 0 var(--gold-light);
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+.social-offer-select:hover,
+.social-offer-select:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 34px -8px color-mix(in oklab, var(--gold) 75%, transparent);
+}
+.social-offer-select:active { transform: translateY(0); }
+
 /* Cursor spotlight that trails the pointer (desktop only) */
 .cursor-spot {
   position: fixed;
@@ -356,4 +368,7 @@
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
   .gold-shimmer { animation: none; }
+  .animate-rise { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .social-offer-select { transition: none; }
 }

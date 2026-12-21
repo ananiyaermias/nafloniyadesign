@@ -1340,13 +1340,13 @@ function Index() {
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-10">
-          <a href="#home" onClick={handleNavClick("#home")} className="flex items-center gap-3">
+          <a href="#home" onClick={handleNavClick("#home")} className="flex shrink-0 items-center gap-3">
             <Monogram className="h-9 w-9 object-contain" />
             <span className="font-serif text-lg tracking-[0.35em] text-ivory">
               NAFLONIYA
             </span>
           </a>
-          <nav className="hidden items-center gap-10 md:flex">
+          <nav className="hidden items-center gap-6 xl:gap-10 lg:flex">
             {NAV.map((n) => (
               <a
                 key={n.href}
@@ -1367,11 +1367,11 @@ function Index() {
               </a>
             ))}
           </nav>
-          <a href="#contact" onClick={handleNavClick("#contact")} className="btn-gold hidden md:inline-flex">
+          <a href="#contact" onClick={handleNavClick("#contact")} className="btn-gold hidden shrink-0 whitespace-nowrap lg:inline-flex">
             Get in Touch
           </a>
           <button
-            className="text-[color:var(--gold)] md:hidden"
+            className="flex h-11 w-11 shrink-0 items-center justify-center text-gold lg:hidden"
             onClick={() => setMenuOpen(true)}
             aria-label="Open menu"
           >
@@ -1421,28 +1421,28 @@ function Index() {
       {/* HERO */}
       <section
         id="home"
-        className="relative flex min-h-screen items-center justify-center overflow-hidden px-6 pt-24"
+        className="relative flex min-h-svh items-center justify-center overflow-hidden px-6 pb-16 pt-28 sm:pb-20 sm:pt-32"
       >
         <div className="pointer-events-none absolute inset-0">
           <div className="gold-glow animate-glow-pulse absolute left-1/2 top-1/2 h-[900px] w-[900px] -translate-x-1/2 -translate-y-1/2" />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black" />
         </div>
 
-        <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center">
-          <div className="animate-rise relative mb-10">
+        <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center text-center">
+          <div className="animate-rise relative mb-8 sm:mb-10">
             <div className="gold-glow absolute inset-0 -m-16 animate-glow-pulse" />
-            <Monogram className="animate-float-slow relative h-40 w-40 object-contain md:h-52 md:w-52" />
+            <Monogram className="animate-float-slow relative h-32 w-32 object-contain sm:h-40 sm:w-40 lg:h-52 lg:w-52" />
           </div>
 
           <h1
-            className="animate-rise font-serif text-[2.5rem] leading-[1.05] tracking-[0.35em] text-ivory md:text-[5rem]"
+            className="animate-rise font-serif text-[clamp(1.8rem,7vw,5rem)] leading-[1.1] tracking-[0.18em] text-ivory sm:tracking-[0.25em]"
             style={{ animationDelay: "0.15s" }}
           >
             NAFLONIYA
           </h1>
 
           <p
-            className="animate-rise gold-shimmer mt-6 text-[0.72rem] font-medium uppercase tracking-[0.5em] md:text-sm"
+            className="animate-rise gold-shimmer mt-6 max-w-full text-[0.65rem] font-medium uppercase leading-loose tracking-[0.28em] text-center sm:text-xs sm:tracking-[0.4em] lg:text-sm"
             style={{ animationDelay: "0.3s" }}
           >
             Website Design and Promotion
@@ -1457,7 +1457,7 @@ function Index() {
           </p>
 
           <div
-            className="animate-rise mt-12 flex flex-col items-center gap-4 sm:flex-row"
+            className="animate-rise mt-8 flex w-full flex-col items-stretch justify-center gap-4 sm:mt-10 sm:w-auto sm:flex-row"
             style={{ animationDelay: "0.6s" }}
           >
             <a href="#portfolio" className="btn-gold">
@@ -1489,13 +1489,13 @@ function Index() {
           </p>
         </div>
 
-        <div className="mt-20 grid gap-px bg-[color:var(--gold)]/15 md:grid-cols-3">
+        <div className="mt-12 grid gap-px bg-[color:var(--gold)]/15 lg:grid-cols-3">
           {SERVICES.map((s, i) => {
             const Icon = s.icon;
             return (
               <div
                 key={s.title}
-                className="reveal group relative flex flex-col gap-6 overflow-hidden bg-background p-10 transition-all duration-500 hover:-translate-y-1 hover:bg-[color:var(--charcoal)]"
+                className="reveal group relative flex flex-col gap-6 overflow-hidden bg-background p-6 sm:p-8 lg:p-10 transition-all duration-500 hover:-translate-y-1 hover:bg-[color:var(--charcoal)]"
                 style={{ transitionDelay: `${i * 80}ms` }}
               >
                 <span className="pointer-events-none absolute inset-0 -z-0 bg-gradient-to-br from-[color:var(--gold)]/8 via-transparent to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
@@ -1513,9 +1513,9 @@ function Index() {
             );
           })}
         </div>
-        <div className="reveal relative mt-8 overflow-hidden border border-gold/30 bg-card p-6 sm:p-10 lg:p-12">
+        <div className="reveal relative mt-8 overflow-hidden border border-gold/30 bg-card p-4 sm:p-8 xl:p-10">
           <div className="pointer-events-none absolute -left-28 -top-28 h-80 w-80 rounded-full bg-gold/10 blur-3xl" />
-          <div className="relative grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12">
+          <div className="relative grid gap-8 xl:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] xl:gap-8">
             <div className="min-w-0">
               <Eyebrow>Monthly Social Media Offers</Eyebrow>
               <h3 className="mt-5 font-serif text-4xl leading-tight text-ivory sm:text-5xl">Social Media<br /><span className="text-gold">Management</span></h3>
@@ -1528,11 +1528,11 @@ function Index() {
               <p className="mt-6 text-xs leading-relaxed text-ivory/50">Monthly social-media services, separate from our one-time website packages. Tell us if you prefer 3D content so we can discuss your project.</p>
             </div>
             <div className="min-w-0">
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-5 md:grid-cols-2">
                 {SOCIAL_OFFERS.map((offer, index) => {
                   const CaptureIcon = index === 0 ? Smartphone : Camera;
                   return (
-                    <article key={offer.name} aria-label={offer.name} className="social-offer-card group flex min-w-0 flex-col border border-gold/40 bg-background/70 p-6 transition-colors duration-300 hover:border-gold focus-within:border-gold">
+                    <article key={offer.name} aria-label={offer.name} className="social-offer-card group flex min-w-0 flex-col border border-gold/40 bg-background/70 p-5 sm:p-6 transition-colors duration-300 hover:border-gold focus-within:border-gold">
                       <div className="flex h-16 w-16 items-center justify-center rounded-full border border-gold/40 bg-gold/10 text-gold-light">
                         <CaptureIcon className="h-9 w-9" strokeWidth={1.5} />
                       </div>
@@ -1545,8 +1545,8 @@ function Index() {
                         <p className="text-lg text-ivory"><span className="font-medium text-gold">{offer.videos}</span> videos <span className="text-ivory/40">+</span> <span className="font-medium text-gold">{offer.photos}</span> photos</p>
                         <p className="mt-2 text-xs text-ivory/50">Every month</p>
                       </div>
-                      <button type="button" onClick={() => preselectInquiry(socialOfferInquiry(offer))} className="mt-auto inline-flex min-h-16 items-center justify-center gap-2 whitespace-nowrap border-2 border-gold bg-gold px-5 py-4 text-xl font-bold uppercase tracking-[0.08em] text-primary-foreground transition-all duration-300 hover:-translate-y-1 hover:border-gold-light hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:text-[1.375rem]" aria-label={`Choose ${offer.name}`}>
-                        Choose {index === 0 ? "Golden" : "Premium"}<ArrowUpRight className="h-5 w-5 shrink-0" strokeWidth={2.5} />
+                      <button type="button" onClick={() => preselectInquiry(socialOfferInquiry(offer))} className="social-offer-select group/select mt-auto flex min-h-16 w-full items-center justify-between gap-2 rounded-sm border border-gold-light/70 px-4 py-4 text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold" aria-label={`Choose ${offer.name}`}>
+                        <span className="whitespace-nowrap text-[clamp(1rem,2vw,1.25rem)] font-bold uppercase tracking-[0.035em]">Choose {index === 0 ? "Golden" : "Premium"}</span><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-primary-foreground/25 bg-primary-foreground/10"><ArrowUpRight className="h-5 w-5 transition-transform group-hover/select:-translate-y-0.5 group-hover/select:translate-x-0.5" strokeWidth={2.5} /></span>
                       </button>
                     </article>
                   );
@@ -1600,7 +1600,7 @@ function Index() {
           </h2>
         </div>
 
-        <div className="reveal mt-20 grid items-center gap-16 md:grid-cols-[minmax(0,1fr)_1.2fr]">
+        <div className="reveal mt-20 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_1.2fr]">
           <div className="group relative mx-auto block w-full max-w-sm">
             <div className="gold-glow absolute -inset-10 animate-glow-pulse transition-opacity duration-700 group-hover:opacity-100" />
             <div className="absolute -inset-2 rounded-full border border-[color:var(--gold)]/30 opacity-0 transition-all duration-700 group-hover:-inset-4 group-hover:opacity-100" />
@@ -1673,12 +1673,12 @@ function Index() {
         <div className="relative mx-auto max-w-6xl">
           <div className="reveal relative text-center">
             <div className="relative mx-auto inline-flex flex-col items-center">
-              <span className="mb-4 flex items-center gap-3 text-[0.7rem] uppercase tracking-[0.5em] text-[color:var(--gold)]/80">
+              <span className="mb-4 flex items-center gap-3 text-[0.65rem] uppercase tracking-[0.2em] sm:tracking-[0.4em] text-[color:var(--gold)]/80">
                 <span className="h-px w-8 bg-[color:var(--gold)]/60" />
                 Now booking select projects
                 <span className="h-px w-8 bg-[color:var(--gold)]/60" />
               </span>
-              <h3 className="font-serif text-5xl leading-none tracking-[0.18em] text-[color:var(--gold)] md:text-7xl lg:text-8xl">
+              <h3 className="font-serif text-[clamp(2.1rem,7vw,6rem)] leading-tight tracking-[0.08em] text-gold sm:tracking-[0.12em]">
                 GET IN TOUCH
               </h3>
               <span className="mt-6 h-px w-40 bg-gradient-to-r from-transparent via-[color:var(--gold)] to-transparent" />
@@ -1696,10 +1696,10 @@ function Index() {
             </p>
           </div>
 
-          <div className="reveal mt-16 grid gap-16 md:grid-cols-[1.3fr_1fr]">
+          <div className="reveal mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
             <form
               onSubmit={onSubmit}
-              className="relative flex flex-col gap-6 rounded-2xl border border-[color:var(--gold)]/25 bg-black/60 p-8 shadow-[0_30px_80px_-20px_rgba(212,175,55,0.35)] backdrop-blur-md md:p-10"
+              className="relative flex flex-col gap-6 rounded-2xl border border-[color:var(--gold)]/25 bg-black/60 p-5 sm:p-8 shadow-[0_30px_80px_-20px_rgba(212,175,55,0.35)] backdrop-blur-md md:p-10"
             >
               <span className="pointer-events-none absolute -inset-px -z-10 rounded-2xl bg-gradient-to-br from-[color:var(--gold)]/40 via-transparent to-[color:var(--gold)]/20 opacity-60 blur-md" />
               <div className="flex items-center justify-between">
@@ -1779,7 +1779,7 @@ function Index() {
 
       {/* FOOTER */}
       <footer className="mt-24 border-t border-[color:var(--gold)]/20 bg-black/70 px-6 py-16 md:px-10">
-        <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-3">
               <Monogram className="h-10 w-10 object-contain" />
