@@ -43,14 +43,14 @@ import burgerBg from "@/assets/burger-bg.png";
 import furnitureBg from "@/assets/furniture-bg.png";
 import hotelBg from "@/assets/hotel-bg.png";
 import realestateBg from "@/assets/realestate-bg.png";
-import flyerFurnitureImg from "@/assets/nafloniya-furniture-flyer-qr.jpg";
-import flyerHotelImg from "@/assets/nafloniya-hotel-flyer-qr.jpg";
-import flyerFurniturePdf from "@/assets/furniture-flyer.pdf";
-import flyerHotelPdf from "@/assets/hotel-flyer.pdf";
-import flyerBurgerImg from "@/assets/nafloniya-burger-flyer-qr.jpg";
-import flyerRealestateImg from "@/assets/nafloniya-realestate-flyer-qr.jpg";
-import flyerBurgerPdf from "@/assets/burger-flyer.pdf";
-import flyerRealestatePdf from "@/assets/real-estate-flyer.pdf";
+import flyerBurgerImg from "@/assets/flyer-burger-new.png.asset.json";
+import flyerBurgerPdf from "@/assets/flyer-burger-new.pdf.asset.json";
+import flyerHotelImg from "@/assets/flyer-hotel-new.png.asset.json";
+import flyerHotelPdf from "@/assets/flyer-hotel-new.pdf.asset.json";
+import flyerFurnitureImg from "@/assets/flyer-furniture-new.png.asset.json";
+import flyerFurniturePdf from "@/assets/flyer-furniture-new.pdf.asset.json";
+import flyerRealestateImg from "@/assets/flyer-realestate-new.png.asset.json";
+import flyerRealestatePdf from "@/assets/flyer-realestate-new.pdf.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -99,20 +99,9 @@ const PROJECTS = [
     tag: "Food & Beverage",
     desc: "A sizzling, appetite-first web experience — cinematic 3D visuals, bold typography, and a menu that converts scrolls into orders.",
     href: "https://nafloniyaburger.lovable.app",
-   video: burgerVideo,
-bg: burgerBg,
-   flyer: { image: flyerBurgerImg, pdf: flyerBurgerPdf, title: "Burger Flyer" },
-  },
-  {
-    key: "furniture",
-    name: "Nafloniya Furniture",
-    label: "Furniture",
-    tag: "Interior & Retail",
-    desc: "A tactile, editorial storefront — every piece framed in warm light, engineered to make craft feel collectible.",
-    href: "https://nafloniya-furniture.lovable.app",
-   video: furnitureVideo,
-bg: furnitureBg,
-   flyer: { image: flyerFurnitureImg, pdf: flyerFurniturePdf, title: "Furniture Flyer" },
+    video: burgerVideo,
+    bg: burgerBg,
+    flyer: { image: flyerBurgerImg.url, pdf: flyerBurgerPdf.url, title: "Burger Flyer" },
   },
   {
     key: "hotel",
@@ -121,9 +110,20 @@ bg: furnitureBg,
     tag: "Hospitality",
     desc: "A cinematic hospitality site with quiet luxury pacing — bookings, suites, and story woven into one calm journey.",
     href: "https://nafloniya-hotel.lovable.app",
-   video: hotelVideo,
-bg: hotelBg,
-   flyer: { image: flyerHotelImg, pdf: flyerHotelPdf, title: "Hotel Flyer" },
+    video: hotelVideo,
+    bg: hotelBg,
+    flyer: { image: flyerHotelImg.url, pdf: flyerHotelPdf.url, title: "Hotel Flyer" },
+  },
+  {
+    key: "furniture",
+    name: "Nafloniya Furniture",
+    label: "Furniture",
+    tag: "Interior & Retail",
+    desc: "A tactile, editorial storefront — every piece framed in warm light, engineered to make craft feel collectible.",
+    href: "https://nafloniya-furniture.lovable.app",
+    video: furnitureVideo,
+    bg: furnitureBg,
+    flyer: { image: flyerFurnitureImg.url, pdf: flyerFurniturePdf.url, title: "Furniture Flyer" },
   },
   {
     key: "realestate",
@@ -132,9 +132,9 @@ bg: hotelBg,
     tag: "Real Estate",
     desc: "Architectural, high-trust design showcasing premium listings with immersive 3D tours and refined property storytelling.",
     href: "https://nafloniya-realestate.lovable.app",
-   video: realestateVideo,
-bg: realestateBg,
-   flyer: { image: flyerRealestateImg, pdf: flyerRealestatePdf, title: "Real Estate Flyer" },
+    video: realestateVideo,
+    bg: realestateBg,
+    flyer: { image: flyerRealestateImg.url, pdf: flyerRealestatePdf.url, title: "Real Estate Flyer" },
   },
 ];
 
@@ -509,7 +509,7 @@ function ProductShowcase() {
                     {project.flyer.title}
                   </span>
                   <span className="mt-1 block text-[0.68rem] tracking-[0.12em] text-ivory/50">
-                    A4 · print &amp; digital · scannable QR — tap to open
+                    High-resolution · print &amp; digital · tap to open
                   </span>
                 </span>
                 <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[color:var(--gold)]/60 text-[color:var(--gold)] transition-all duration-500 group-hover:bg-[color:var(--gold)] group-hover:text-black">
@@ -575,7 +575,7 @@ function ProductShowcase() {
             </div>
             <div className="flex shrink-0 flex-wrap items-center justify-between gap-4 border-t border-[color:var(--gold)]/20 bg-gradient-to-r from-[color:var(--gold)]/[0.06] to-transparent px-5 py-4 md:px-7">
               <p className="text-[0.65rem] uppercase tracking-[0.3em] text-ivory/50">
-                A4 · Print ready · Scan the QR to open the live site
+                High-resolution · Print &amp; digital · Download your copy
               </p>
               <div className="flex flex-wrap gap-3">
                 <a
@@ -1545,8 +1545,8 @@ function Index() {
                         <p className="text-lg text-ivory"><span className="font-medium text-gold">{offer.videos}</span> videos <span className="text-ivory/40">+</span> <span className="font-medium text-gold">{offer.photos}</span> photos</p>
                         <p className="mt-2 text-xs text-ivory/50">Every month</p>
                       </div>
-                      <button type="button" onClick={() => preselectInquiry(socialOfferInquiry(offer))} className="mt-auto inline-flex items-center justify-between gap-2 border border-gold/40 px-4 py-3 text-xs text-gold transition-colors hover:bg-gold hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold" aria-label={`Choose ${offer.name}`}>
-                        Choose {index === 0 ? "Golden" : "Premium"}<ArrowUpRight className="h-4 w-4 shrink-0" />
+                      <button type="button" onClick={() => preselectInquiry(socialOfferInquiry(offer))} className="mt-auto inline-flex min-h-16 items-center justify-center gap-2 whitespace-nowrap border-2 border-gold bg-gold px-5 py-4 text-xl font-bold uppercase tracking-[0.08em] text-primary-foreground transition-all duration-300 hover:-translate-y-1 hover:border-gold-light hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:text-[1.375rem]" aria-label={`Choose ${offer.name}`}>
+                        Choose {index === 0 ? "Golden" : "Premium"}<ArrowUpRight className="h-5 w-5 shrink-0" strokeWidth={2.5} />
                       </button>
                     </article>
                   );
