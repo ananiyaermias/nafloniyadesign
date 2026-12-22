@@ -1,4 +1,3 @@
 # Current work
 
-- Refine monthly-offer selection buttons and phone/tablet spacing.
-- Check opening section, navigation, services, packages, team and contact at phone/tablet widths.
+- No open tasks. Monthly-offer buttons and phone/tablet spacing are checked at 360, 768, 946, 1024 and 1280 pixels, including menu operation, contact selections and page bounds.

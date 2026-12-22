@@ -1602,9 +1602,9 @@ function Index() {
 
         <div className="reveal mt-20 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_1.2fr]">
           <div className="group relative mx-auto block w-full max-w-sm">
-            <div className="gold-glow absolute -inset-10 animate-glow-pulse transition-opacity duration-700 group-hover:opacity-100" />
+            <div className="gold-glow absolute -inset-2 animate-glow-pulse transition-opacity duration-700 group-hover:opacity-100 sm:-inset-10" />
             <div className="absolute -inset-2 rounded-full border border-[color:var(--gold)]/30 opacity-0 transition-all duration-700 group-hover:-inset-4 group-hover:opacity-100" />
-            <div className="absolute -inset-6 rounded-full border border-[color:var(--gold)]/15 opacity-0 transition-all duration-1000 group-hover:-inset-10 group-hover:opacity-100" />
+            <div className="absolute -inset-4 rounded-full border border-[color:var(--gold)]/15 opacity-0 transition-all duration-1000 group-hover:opacity-100 sm:-inset-6 sm:group-hover:-inset-10" />
             <div className="relative overflow-hidden rounded-full border border-[color:var(--gold)]/50 shadow-[0_0_60px_rgba(212,175,55,0.25)] transition-all duration-700 group-hover:border-[color:var(--gold)] group-hover:shadow-[0_0_100px_rgba(212,175,55,0.55)]">
               <img
                 src={ananiya}
@@ -1702,8 +1702,8 @@ function Index() {
               className="relative flex flex-col gap-6 rounded-2xl border border-[color:var(--gold)]/25 bg-black/60 p-5 sm:p-8 shadow-[0_30px_80px_-20px_rgba(212,175,55,0.35)] backdrop-blur-md md:p-10"
             >
               <span className="pointer-events-none absolute -inset-px -z-10 rounded-2xl bg-gradient-to-br from-[color:var(--gold)]/40 via-transparent to-[color:var(--gold)]/20 opacity-60 blur-md" />
-              <div className="flex items-center justify-between">
-                <p className="text-[0.65rem] uppercase tracking-[0.45em] text-[color:var(--gold)]">
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
+                <p className="text-[0.65rem] uppercase leading-relaxed tracking-[0.28em] text-[color:var(--gold)] sm:tracking-[0.45em]">
                   Tell us what you want from Nafloniya
                 </p>
                 <span className="flex items-center gap-2 text-[0.6rem] uppercase tracking-[0.35em] text-ivory/50">
@@ -1750,7 +1750,7 @@ function Index() {
               )}
             </form>
 
-            <aside className="flex flex-col gap-6 border-l border-[color:var(--gold)]/20 md:pl-12">
+            <aside className="flex min-w-0 flex-col gap-6 border-t border-gold/20 pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
               <p className="text-[0.7rem] uppercase tracking-[0.4em] text-[color:var(--gold)]">
                 Direct
               </p>
