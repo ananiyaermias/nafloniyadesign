@@ -1,3 +1,5 @@
 # Current work
 
-- No open tasks. Monthly-offer buttons and phone/tablet spacing are checked at 360, 768, 946, 1024 and 1280 pixels, including menu operation, contact selections and page bounds.
+- Verify all four flyers and PDF downloads without Lovable's local media service.
+- Document how to run the updated GitHub code in VS Code.
+- Remove the monthly-offer VAT note and check it is absent.

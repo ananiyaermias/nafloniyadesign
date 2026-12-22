@@ -3,6 +3,8 @@ import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "re
 import { createPortal } from "react-dom";
 import emailjs from "@emailjs/browser";
 import { SOCIAL_OFFERS, socialOfferInquiry } from "@/lib/social-offers";
+import { mediaUrl } from "@/lib/media-url";
+import { FlyerDownload } from "@/components/flyer-download";
 import {
   Menu,
   X,
@@ -27,7 +29,6 @@ import {
   Star,
   Heart,
   FileText,
-  Download,
   ZoomIn,
   ZoomOut,
   Smartphone,
@@ -101,7 +102,7 @@ const PROJECTS = [
     href: "https://nafloniyaburger.lovable.app",
     video: burgerVideo,
     bg: burgerBg,
-    flyer: { image: flyerBurgerImg.url, pdf: flyerBurgerPdf.url, title: "Burger Flyer" },
+    flyer: { image: mediaUrl(flyerBurgerImg), pdf: mediaUrl(flyerBurgerPdf), title: "Burger Flyer" },
   },
   {
     key: "hotel",
@@ -112,7 +113,7 @@ const PROJECTS = [
     href: "https://nafloniya-hotel.lovable.app",
     video: hotelVideo,
     bg: hotelBg,
-    flyer: { image: flyerHotelImg.url, pdf: flyerHotelPdf.url, title: "Hotel Flyer" },
+    flyer: { image: mediaUrl(flyerHotelImg), pdf: mediaUrl(flyerHotelPdf), title: "Hotel Flyer" },
   },
   {
     key: "furniture",
@@ -123,7 +124,7 @@ const PROJECTS = [
     href: "https://nafloniya-furniture.lovable.app",
     video: furnitureVideo,
     bg: furnitureBg,
-    flyer: { image: flyerFurnitureImg.url, pdf: flyerFurniturePdf.url, title: "Furniture Flyer" },
+    flyer: { image: mediaUrl(flyerFurnitureImg), pdf: mediaUrl(flyerFurniturePdf), title: "Furniture Flyer" },
   },
   {
     key: "realestate",
@@ -134,7 +135,7 @@ const PROJECTS = [
     href: "https://nafloniya-realestate.lovable.app",
     video: realestateVideo,
     bg: realestateBg,
-    flyer: { image: flyerRealestateImg.url, pdf: flyerRealestatePdf.url, title: "Real Estate Flyer" },
+    flyer: { image: mediaUrl(flyerRealestateImg), pdf: mediaUrl(flyerRealestatePdf), title: "Real Estate Flyer" },
   },
 ];
 
@@ -578,15 +579,7 @@ function ProductShowcase() {
                 High-resolution · Print &amp; digital · Download your copy
               </p>
               <div className="flex flex-wrap gap-3">
-                <a
-                  href={project.flyer.pdf}
-                  download={`${project.flyer.title.replace(/\s+/g, "-").toLowerCase()}.pdf`}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="btn-gold-solid"
-                >
-                  Download PDF <Download className="h-3.5 w-3.5" />
-                </a>
+                <FlyerDownload url={project.flyer.pdf} title={project.flyer.title} />
                 <a href="#contact" onClick={() => setFlyerOpen(false)} className="btn-gold">
                   Get Yours <ArrowRight className="h-3.5 w-3.5" />
                 </a>
@@ -651,15 +644,7 @@ function ProductShowcase() {
             >
               <ZoomIn className="h-4 w-4" />
             </button>
-            <a
-              href={project.flyer.pdf}
-              download={`${project.flyer.title.replace(/\s+/g, "-").toLowerCase()}.pdf`}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="btn-gold-solid"
-            >
-              Download PDF <Download className="h-3.5 w-3.5" />
-            </a>
+            <FlyerDownload url={project.flyer.pdf} title={project.flyer.title} />
             <button
               type="button"
               onClick={() => { setFlyerFull(false); setFlyerZoom(1); }}
@@ -1552,7 +1537,6 @@ function Index() {
                   );
                 })}
               </div>
-              <p className="mt-4 text-center text-xs text-ivory/50">VAT not included in either monthly offer.</p>
             </div>
           </div>
         </div>

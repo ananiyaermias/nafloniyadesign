@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Render package prices directly from PACKAGES.price; no seasonal arithmetic or alternate price display, so standard pricing has one source of truth.
+- Resolve hosted media pointers with src/lib/media-url.ts against the public media origin so GitHub exports work outside Lovable; prepare PDF blob links before download clicks to preserve same-origin saving.
